@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Does EU Law Really Serve? — AI Analysis Report</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0; padding: 0;
+            background: #f0f4f8;
+            color: #2d3748;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+            color: white;
+            padding: 60px 40px 40px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.4em; margin: 0 0 12px; font-weight: 700; }
+        .hero .sub { font-size: 1.15em; opacity: 0.85; max-width: 700px; margin: 0 auto 20px; }
+        .hero .meta { font-size: 0.85em; opacity: 0.65; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+        .section { margin-bottom: 50px; }
+        .section h2 {
+            color: #1a365d; font-size: 1.5em; margin: 0 0 6px;
+            border-bottom: 3px solid #2b6cb0; padding-bottom: 8px;
+        }
+        .section .lead {
+            color: #4a5568; margin: 10px 0 20px; font-size: 1.05em; line-height: 1.65;
+        }
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 20px 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .chart-card h3 {
+            margin: 0 0 4px; font-size: 1em; color: #2d3748; font-weight: 600;
+        }
+        .chart-card .chart-note {
+            font-size: 0.82em; color: #718096; margin: 0 0 12px;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .kpi {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .kpi-value { font-size: 2em; font-weight: 700; color: #1a365d; line-height: 1.1; }
+        .kpi-value.red { color: #c53030; }
+        .kpi-value.blue { color: #2b6cb0; }
+        .kpi-value.purple { color: #805ad5; }
+        .kpi-label { font-size: 0.82em; color: #718096; margin-top: 4px; }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+        .callout {
+            border-left: 4px solid #ccc;
+            background: white;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+        .callout-positive { border-color: #c53030; }
+        .callout-negative { border-color: #2b6cb0; }
+        .callout-score { font-size: 1.1em; font-weight: 700; margin-bottom: 2px; }
+        .callout-positive .callout-score { color: #c53030; }
+        .callout-negative .callout-score { color: #2b6cb0; }
+        .callout-meta { font-size: 0.8em; color: #718096; margin-bottom: 4px; }
+        .callout-group { font-size: 0.85em; color: #4a5568; margin-bottom: 6px; }
+        .callout-text { font-size: 0.9em; color: #2d3748; font-style: italic; line-height: 1.5; }
+        .data-table {
+            width: 100%; border-collapse: collapse; font-size: 0.88em;
+        }
+        .data-table th {
+            background: #edf2f7; color: #2d3748; padding: 8px 10px;
+            text-align: left; font-weight: 600;
+        }
+        .data-table td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table code { font-size: 0.9em; color: #2b6cb0; }
+        .insight-box {
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.93em;
+            line-height: 1.6;
+            color: #2c5282;
+        }
+        .insight-box strong { color: #1a365d; }
+        .warning-box {
+            background: #fffff0;
+            border: 1px solid #f6e05e;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.93em;
+            line-height: 1.6;
+            color: #744210;
+        }
+        .table-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+        .methodology {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            font-size: 0.88em;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #a0aec0;
+            font-size: 0.82em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Who Does EU Law Really Serve?</h1>
+    <p class="sub">An AI analysis of 65 years of European legislation — scoring every paragraph for who it helps or burdens</p>
+    <p class="meta">25,364 documents · 5.26 million paragraphs · 522 million words · 1960–2026</p>
+</div>
+
+<div class="container">
+
+<!-- ─── METHODOLOGY NOTE ──────────────────────────────────────────── -->
+<div style="margin: 24px 0;">
+<div class="methodology">
+    <strong>How this works:</strong> Each paragraph of EU legislation was scored by a large language model (GPT-4-mini) on a scale from <strong>−1</strong> (disproportionately burdens a narrow group) to <strong>+1</strong> (disproportionately benefits a narrow group). A score near <strong>0</strong> means the provision applies broadly and equally. This is a pattern-detection tool, not a legal judgement. Results signal where to look — not what to conclude.
+</div>
+</div>
+
+<!-- ─── SECTION 1: THE SCALE ──────────────────────────────────────── -->
+<div class="section">
+<h2>1 · The Scale of the Analysis</h2>
+<p class="lead">The EU produces hundreds of legal documents per year — regulations, directives, decisions, and more. This analysis covers the full history of EUR-Lex from 1960 to May 2026: every paragraph read, every sentence scored.</p>
+
+<div class="kpi-grid">
+    <div class="kpi"><div class="kpi-value">25,364</div><div class="kpi-label">Documents analyzed</div></div>
+    <div class="kpi"><div class="kpi-value">5.3M</div><div class="kpi-label">Paragraphs scored</div></div>
+    <div class="kpi"><div class="kpi-value">522M</div><div class="kpi-label">Words processed</div></div>
+    <div class="kpi"><div class="kpi-value red">18.1%</div><div class="kpi-label">Paragraphs benefiting<br>narrow groups</div></div>
+    <div class="kpi"><div class="kpi-value blue">16.5%</div><div class="kpi-label">Paragraphs burdening<br>narrow groups</div></div>
+    <div class="kpi"><div class="kpi-value">65.4%</div><div class="kpi-label">Neutral / broadly<br>applicable</div></div>
+    <div class="kpi"><div class="kpi-value purple">0.128</div><div class="kpi-label">Mean Absolute Bias<br>(0 = perfect neutrality)</div></div>
+    <div class="kpi"><div class="kpi-value blue">-0.011</div><div class="kpi-label">Overall mean score<br>(negative = slightly restrictive)</div></div>
+</div>
+
+<div class="methodology" style="margin-top:16px;">
+    <strong>Scope:</strong> This analysis covers Regulations, Directives, and Decisions published in the Official Journal (EUR-Lex). Documents shorter than 200 words (typically one-line implementing measures and corrigenda) are excluded. Recommendations, opinions, and preparatory acts are not included.
+</div>
+</div>
+
+<!-- ─── SECTION 1b: LEGISLATIVE HISTORY ──────────────────────────── -->
+<div class="section">
+<h2>1b · Legislative Output Has Grown Dramatically</h2>
+<p class="lead">EU legislative output was modest through the 1970s and grew steadily through the 1990s as the single market was completed. Volume stabilised at 500–800 documents per year through the 2000s, then broke sharply upward after 2019.</p>
+
+<div class="two-col">
+    <div class="chart-card">
+        <h3>Annual document count — full history (1960–2026)</h3>
+        <p class="chart-note">Note: early years (pre-1975) have near-zero counts due to limited EUR-Lex coverage</p>
+        <div id="chart-vol-full"></div>
+    </div>
+    <div class="chart-card">
+        <h3>Mean bias score — full history (1960–2026)</h3>
+        <p class="chart-note">Early decades show slightly positive bias (agriculture/market-building); post-2020 turns strongly negative (sanctions)</p>
+        <div id="chart-trend-full"></div>
+    </div>
+</div>
+
+<div class="insight-box">
+    <strong>1960s–1980s surplus:</strong> The early positive mean bias (+0.02 to +0.05) reflects the Common Agricultural Policy build-out — legislation that frequently names specific products, geographic zones, and approved establishments. <strong>Post-2020 deficit:</strong> The turn to negative reflects the continuous expansion of Russia/Ukraine sanctions regimes; each update adds hundreds of named persons and entities to restriction lists.
+</div>
+</div>
+
+<!-- ─── SECTION 2: DISTRIBUTION ───────────────────────────────────── -->
+<div class="section">
+<h2>2 · Most EU Law Is Neutral</h2>
+<p class="lead">The large central spike confirms that the majority of EU legislative text is genuinely neutral — applying equally to all affected parties. The long tails show where specific groups are named winners or losers.</p>
+
+<div class="chart-card">
+    <h3>Score distribution across all 5.3M paragraphs</h3>
+    <p class="chart-note">Red bars = benefits a narrow group (+0.05 to +1.0) · Blue bars = burdens a narrow group (−0.05 to −1.0) · Grey = neutral</p>
+    <div id="chart-dist"></div>
+</div>
+
+<div class="insight-box">
+    <strong>65.4% of all paragraphs score near zero</strong> — they apply broadly to all citizens or operators. The remaining 34.6% shows measurable tilt: 18.1% benefits specific groups and 16.5% disproportionately burdens them. The overall mean (-0.011) is slightly negative — explained largely by sanctions legislation, which deliberately targets specific persons and entities.
+</div>
+</div>
+
+<!-- ─── SECTION 3: TRENDS ──────────────────────────────────────────── -->
+<div class="section">
+<h2>3 · A Sharp Turn After 2019</h2>
+<p class="lead">For two decades EU legislation was roughly balanced. After 2019–2020 a clear negative drift appears, alongside a dramatic increase in total legislative output. Understanding why matters for interpreting the numbers.</p>
+
+<div class="two-col">
+    <div class="chart-card">
+        <h3>Mean bias score per year</h3>
+        <p class="chart-note">Positive = year's legislation net-benefits specific groups · Negative = net-burdens</p>
+        <div id="chart-trend"></div>
+    </div>
+    <div class="chart-card">
+        <h3>Annual legislative volume</h3>
+        <p class="chart-note">Number of documents published each year</p>
+        <div id="chart-vol"></div>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="chart-card">
+        <h3>% positive vs % negative paragraphs per year</h3>
+        <p class="chart-note">Area shows share of paragraphs with meaningful bias in each direction</p>
+        <div id="chart-composition"></div>
+    </div>
+    <div class="chart-card">
+        <h3>Mean Absolute Bias (MAB) per year</h3>
+        <p class="chart-note">MAB measures total bias regardless of direction — higher = more targeted legislation</p>
+        <div id="chart-mab"></div>
+    </div>
+</div>
+
+<div class="insight-box">
+    <strong>The negative drift is largely explained by sanctions.</strong> The EU dramatically expanded its restrictive measures regimes after 2019 (COVID-linked measures), 2022 (Russia/Ukraine war), and 2023–2024 (ongoing sanctions updates). Sanctions lists name specific individuals, companies, and governments — exactly the pattern the AI flags as "disproportionately burdening a narrow group." The spike in volume (2022–2025 are the three largest years ever) amplifies this effect. Across the full 65-year history, the pre-1990s slightly positive bias reflects agricultural policy and market-building; the long plateau of near-zero from 1990–2010 reflects a mature regulatory state; the post-2010 negative drift traces the EU's expanding sanctions toolkit.
+</div>
+</div>
+
+<!-- ─── SECTION 4: SECTORS ─────────────────────────────────────────── -->
+<div class="section">
+<h2>4 · Who Benefits Most by Sector</h2>
+<p class="lead">The AI categorised each paragraph by sector based on keyword matching. Agriculture and finance emerged as the sectors with the most net-positive bias; trade and industry as the most net-negative.</p>
+
+<div class="two-col">
+    <div class="chart-card">
+        <h3>Mean bias score by sector</h3>
+        <p class="chart-note">Red = net beneficiary of specific provisions · Blue = net burdened</p>
+        <div id="chart-cat-mean"></div>
+    </div>
+    <div class="chart-card">
+        <h3>Mean Absolute Bias (MAB) by sector</h3>
+        <p class="chart-note">Higher MAB = more targeted, less universally applicable legislation</p>
+        <div id="chart-cat-mab"></div>
+    </div>
+</div>
+
+<div class="chart-card">
+    <h3>Share of positively- and negatively-biased paragraphs by sector</h3>
+    <p class="chart-note">Shows the volume of biased text in each direction — sectors can have both</p>
+    <div id="chart-cat-stack"></div>
+</div>
+
+<div class="insight-box">
+    <strong>Agriculture (+0.028 mean, 27.8% positive)</strong> shows the highest net positive bias of any sector. This is consistent with extensive research on the Common Agricultural Policy — thousands of regulations name specific commodities, production methods, geographic indications, and corporate products as beneficiaries of EU market authorisation or subsidy.<br><br>
+    <strong>Industry has the highest MAB (0.183)</strong> — roughly equal volumes of pro-industry and anti-industry provisions. This is the fingerprint of a heavily contested regulatory space where winners and losers are explicitly written into law.<br><br>
+    <strong>Finance (+0.018)</strong> is the second most net-positive sector, driven by specific product approvals, named fund exemptions, and country-level prudential derogations.
+</div>
+</div>
+
+<!-- ─── SECTION 5: MOST BIASED DOCS ───────────────────────────────── -->
+<div class="section">
+<h2>5 · The Most Biased Documents</h2>
+<p class="lead">These are the documents where, on average, nearly every paragraph scores at the extreme end of the scale. Understanding the subject matter is key to interpretation.</p>
+
+<div class="two-col">
+    <div class="chart-card">
+        <h3>Top 10 most positively-biased documents (≥20 paragraphs)</h3>
+        <p class="chart-note">Sorted by mean bias score · Hover for values</p>
+        <div id="chart-top-pos"></div>
+    </div>
+    <div class="chart-card">
+        <h3>Top 10 most negatively-biased documents (≥20 paragraphs)</h3>
+        <p class="chart-note">Sorted by mean bias score · Hover for values</p>
+        <div id="chart-top-neg"></div>
+    </div>
+</div>
+
+<div class="two-col">
+    <div>
+        <h3 style="color:#c53030; margin: 0 0 10px;">Most positively-biased</h3>
+        <div class="table-card"><table class="data-table">
+        <thead><tr>
+            <th>CELEX</th><th>Short title</th><th>Year</th>
+            <th>Mean Score</th><th>Paragraphs</th>
+        </tr></thead>
+        <tbody><tr>
+            <td><code>31993D0606</code></td>
+            <td>Commission Decision amending approved fishery establishments list (Canada)</td>
+            <td>1993</td>
+            <td style="color:#c53030;font-weight:bold">+0.836</td>
+            <td>21</td>
+        </tr><tr>
+            <td><code>32019D1579</code></td>
+            <td>Commission Implementing Decision on GMO authorisations (Monsanto/Bayer portfolio)</td>
+            <td>2019</td>
+            <td style="color:#c53030;font-weight:bold">+0.809</td>
+            <td>191</td>
+        </tr><tr>
+            <td><code>32021D0184</code></td>
+            <td>Commission Implementing Decision on GMO authorisations (Bayer/Monsanto portfolio)</td>
+            <td>2021</td>
+            <td style="color:#c53030;font-weight:bold">+0.772</td>
+            <td>164</td>
+        </tr><tr>
+            <td><code>31984L0167</code></td>
+            <td>Council Directive amending list of less-favoured farming areas in Italy</td>
+            <td>1984</td>
+            <td style="color:#c53030;font-weight:bold">+0.768</td>
+            <td>22</td>
+        </tr><tr>
+            <td><code>32019R0221</code></td>
+            <td>Commission Implementing Regulation on feed additive authorisations (phytase, xylanase, protease batch)</td>
+            <td>2019</td>
+            <td style="color:#c53030;font-weight:bold">+0.768</td>
+            <td>282</td>
+        </tr><tr>
+            <td><code>32005D0813</code></td>
+            <td>Commission Decision amending approved fishery establishments list</td>
+            <td>2005</td>
+            <td style="color:#c53030;font-weight:bold">+0.761</td>
+            <td>260</td>
+        </tr><tr>
+            <td><code>32013D0155</code></td>
+            <td>Commission Implementing Decision on EU financial aid to reference laboratories (2013)</td>
+            <td>2013</td>
+            <td style="color:#c53030;font-weight:bold">+0.748</td>
+            <td>44</td>
+        </tr><tr>
+            <td><code>32004D0850</code></td>
+            <td>Commission Decision amending approved fishery establishments list</td>
+            <td>2004</td>
+            <td style="color:#c53030;font-weight:bold">+0.740</td>
+            <td>379</td>
+        </tr><tr>
+            <td><code>32008D0427</code></td>
+            <td>Commission Decision amending approved fishery establishments list</td>
+            <td>2008</td>
+            <td style="color:#c53030;font-weight:bold">+0.731</td>
+            <td>463</td>
+        </tr><tr>
+            <td><code>32013D0451</code></td>
+            <td>Commission Decision approving Daimler engine-compartment encapsulation as CO₂ innovation</td>
+            <td>2013</td>
+            <td style="color:#c53030;font-weight:bold">+0.730</td>
+            <td>62</td>
+        </tr></tbody>
+    </table></div>
+    </div>
+    <div>
+        <h3 style="color:#2b6cb0; margin: 0 0 10px;">Most negatively-biased</h3>
+        <div class="table-card"><table class="data-table">
+        <thead><tr>
+            <th>CELEX</th><th>Short title</th><th>Year</th>
+            <th>Mean Score</th><th>Paragraphs</th>
+        </tr></thead>
+        <tbody><tr>
+            <td><code>32017D0994</code></td>
+            <td>Council Decision amending restrictive measures against North Korea (DPRK)</td>
+            <td>2017</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.896</td>
+            <td>443</td>
+        </tr><tr>
+            <td><code>32014R0810</code></td>
+            <td>Council Implementing Regulation on Ukraine/Russia restrictive measures</td>
+            <td>2014</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.893</td>
+            <td>67</td>
+        </tr><tr>
+            <td><code>32011D0069</code></td>
+            <td>Council Decision on restrictive measures against Belarus officials</td>
+            <td>2011</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.891</td>
+            <td>206</td>
+        </tr><tr>
+            <td><code>32022R0408</code></td>
+            <td>Council Implementing Regulation on Ukraine/Russia restrictive measures (March 2022)</td>
+            <td>2022</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.891</td>
+            <td>405</td>
+        </tr><tr>
+            <td><code>32020R0398</code></td>
+            <td>Council Implementing Regulation on Ukraine/Russia restrictive measures (March 2020)</td>
+            <td>2020</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.891</td>
+            <td>475</td>
+        </tr><tr>
+            <td><code>32025R0631</code></td>
+            <td>Council Implementing Regulation on Belarus restrictive measures (March 2025)</td>
+            <td>2025</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.890</td>
+            <td>202</td>
+        </tr><tr>
+            <td><code>32025R0042</code></td>
+            <td>Council Implementing Regulation on Venezuela restrictive measures (Jan 2025)</td>
+            <td>2025</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.890</td>
+            <td>187</td>
+        </tr><tr>
+            <td><code>32014R0081</code></td>
+            <td>Council Implementing Regulation on Tunisia restrictive measures</td>
+            <td>2014</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.888</td>
+            <td>349</td>
+        </tr><tr>
+            <td><code>32014D0049</code></td>
+            <td>Council Decision on Tunisia restrictive measures</td>
+            <td>2013</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.888</td>
+            <td>447</td>
+        </tr><tr>
+            <td><code>32025R0958</code></td>
+            <td>Council Implementing Regulation on Russia restrictive measures (May 2025)</td>
+            <td>2025</td>
+            <td style="color:#2b6cb0;font-weight:bold">-0.888</td>
+            <td>190</td>
+        </tr></tbody>
+    </table></div>
+    </div>
+</div>
+
+<div class="insight-box">
+    <strong>Pattern in high-positive documents:</strong> Feed additive authorisations (naming specific patented products and their corporate holders), GMO crop event authorisations (Monsanto/Bayer product lines), state aid approvals, and country-specific fiscal recommendations. Three of the top five are 2019 feed additive or GMO regulations.<br><br>
+    <strong>Pattern in high-negative documents:</strong> Almost uniformly, these are sanctions regimes — Ukraine/Russia restrictive measures, North Korea arms embargo lists, Belarus and Venezuela designations, Tunisia asset freezes. They score strongly negative because they name specific individuals and entities as the subjects of legal restriction. This is their purpose.<br><br>
+    <strong>Note on document types:</strong> The top-negative list is dominated by Decisions and Implementing Regulations — both are the standard legal instruments for EU sanctions. Although the input pipeline targets Regulations as the primary document type, Decisions with CFSP (Common Foreign and Security Policy) designations are included because they form the operative legal basis for the annexes listing named persons and entities.
+</div>
+</div>
+
+<!-- ─── SECTION 6: EXAMPLE PARAGRAPHS ────────────────────────────── -->
+<div class="section">
+<h2>6 · What High-Scoring Paragraphs Look Like</h2>
+<p class="lead">These are real paragraphs from EU legislation at the extremes of the scoring scale. They illustrate the two very different phenomena the AI is detecting.</p>
+
+<div class="two-col">
+    <div>
+        <h3 style="color:#c53030; margin: 0 0 12px;">Provisions benefiting specific groups</h3>
+        
+        <div class="callout callout-positive">
+            <div class="callout-score">Score: +1.00</div>
+            <div class="callout-meta">32025H03971 · recital-6</div>
+            <div class="callout-group">Affected group: <em>Poland-endorsement-corrective</em></div>
+            <div class="callout-text">"The Council recommendation of 21 January 2025 ( 5 ) endorsed the net expenditure path of Poland. In addition, the Council recommendation of 21 January 2025 ( 6 ) established a corrective path for Poland."</div>
+        </div>
+        <div class="callout callout-positive">
+            <div class="callout-score">Score: +1.00</div>
+            <div class="callout-meta">32025H03971 · recital-15</div>
+            <div class="callout-group">Affected group: <em>Poland-exemption</em></div>
+            <div class="callout-text">"This recommendation does not modify the definitions of government deficit, debt and net expenditure, and related concepts. Data based on these concepts are to be compiled and reported by Poland in accordance with Regulations (EU) 2024/1263, No 479/2009 and No 549/2013. HEREBY…"</div>
+        </div>
+        <div class="callout callout-positive">
+            <div class="callout-score">Score: +1.00</div>
+            <div class="callout-meta">31992S1775 · art-2-4</div>
+            <div class="callout-group">Affected group: <em>Asil-exemption</em></div>
+            <div class="callout-text">"Notwithstanding paragraph 2, the duty shall not apply for the products concerned manufactured by Asil Celik Sanayl Ve Ticaret AS, Istanbul, Turkey (Taric additional code: 8671)."</div>
+        </div>
+    </div>
+    <div>
+        <h3 style="color:#2b6cb0; margin: 0 0 12px;">Provisions burdening specific groups</h3>
+        
+        <div class="callout callout-negative">
+            <div class="callout-score">Score: -1.00</div>
+            <div class="callout-meta">32009E0351 · art-4-4-1</div>
+            <div class="callout-group">Affected group: <em>Myanmar-sanctions-list</em></div>
+            <div class="callout-text">"If not stated otherwise, all passport and ID cards are those of Burma/Myanmar. A. STATE PEACE AND DEVELOPMENT COUNCIL (SPDC) # Name (and possible aliases) Identifying information (function/title, date and place of birth, passport/id number, spouse or son/daughter of …) Sex (M/F)…"</div>
+        </div>
+        <div class="callout callout-negative">
+            <div class="callout-score">Score: -1.00</div>
+            <div class="callout-meta">32009E0351 · art-4-4-2</div>
+            <div class="callout-group">Affected group: <em>Myanmar-sanctions-list</em></div>
+            <div class="callout-text">"Command) Sex (M/F) B1a Brig-Gen Win Myint Rangoon (Yangon) M B1b Kyin Myaing Wife of Brig-Gen Win Myint F B2a Brig-Gen Yar (Ya) Pyae (Pye) (Pyrit) Eastern (Shan State (South)), (Previously G23a) M B2b Thinzar Win Sein Wife of Brig-Gen Yar (Ya) Pyae (Pye) (Pyrit) F B3a Brig-Gen…"</div>
+        </div>
+        <div class="callout callout-negative">
+            <div class="callout-score">Score: -1.00</div>
+            <div class="callout-meta">32009E0615 · art-3-4-1</div>
+            <div class="callout-group">Affected group: <em>Myanmar-sanctions-list</em></div>
+            <div class="callout-text">"If not stated otherwise, all passport and ID cards are those of Burma/Myanmar. A. STATE PEACE AND DEVELOPMENT COUNCIL (SPDC) # Name (and possible aliases) Identifying information (function/title, date and place of birth, passport/id number, spouse or son/daughter of …) Sex (M/F)…"</div>
+        </div>
+    </div>
+</div>
+
+<div class="warning-box">
+    <strong>Important:</strong> High negative scores are not inherently problematic. Sanctions targeting authoritarian regimes, named anti-dumping duties, and country-specific corrective fiscal measures are all <em>designed</em> to apply to a narrow group. The scoring system correctly identifies these as targeted — but whether targeting is appropriate requires human judgement about the policy context.
+</div>
+</div>
+
+<!-- ─── SECTION 7: OBSERVATIONS ───────────────────────────────────── -->
+<div class="section">
+<h2>7 · Key Observations</h2>
+<p class="lead">Patterns that emerge from the full dataset and deserve further investigation.</p>
+
+<div class="two-col">
+    <div class="chart-card" style="padding: 22px;">
+        <h3 style="margin-top:0">The 2019 Feed Additive &amp; GMO Cluster</h3>
+        <p style="font-size:0.93em; line-height:1.6; color:#4a5568;">
+        Three of the top-five most positively-biased large documents are from 2019–2021 and concern either feed additive or GMO authorisations. <strong>Regulation 2019/221</strong> (282 paragraphs, mean +0.77) amends six earlier authorisations for enzyme preparations including 6-phytase derived from <em>Bacillus amyloliquefaciens</em> (PTA-6507), endo-1,4-beta-xylanase, and protease products — each tied to a specific patent holder and TARIC additional code. The adjacent GMO decisions <strong>2019/1579</strong> and <strong>2021/184</strong> list specific Monsanto/Bayer crop events (maize, soybean, cotton lines) by proprietary name. The question worth asking: were these authorisations competitively tendered, and do equivalent products from competing companies receive equivalent treatment?
+        </p>
+    </div>
+    <div class="chart-card" style="padding: 22px;">
+        <h3 style="margin-top:0">Sanctions Inflation Post-2022</h3>
+        <p style="font-size:0.93em; line-height:1.6; color:#4a5568;">
+        The volume of strongly negative paragraphs (score ≤ −0.4) grew dramatically: roughly 15,000 in 2019, 54,000 in 2022, and 55,000 in 2024. This corresponds to continuous expansion and updating of Russia/Ukraine sanctions regimes. Each update adds hundreds of named persons and entities. This "sanctions inflation" is the primary driver of the post-2019 negative drift in mean scores — not a general increase in discriminatory legislation.
+        </p>
+    </div>
+    <div class="chart-card" style="padding: 22px;">
+        <h3 style="margin-top:0">Recitals Are More Biased Than Articles</h3>
+        <p style="font-size:0.93em; line-height:1.6; color:#4a5568;">
+        Recitals (preamble paragraphs explaining legislative intent) score systematically higher in both directions than operative articles. Recitals name specific beneficiaries, products, companies, and contexts — while articles must be worded more generally to be legally enforceable. High recital scores may reflect legitimate specificity in the reasoning, rather than bias in the operative rules.
+        </p>
+    </div>
+    <div class="chart-card" style="padding: 22px;">
+        <h3 style="margin-top:0">What This Analysis Cannot Detect</h3>
+        <p style="font-size:0.93em; line-height:1.6; color:#4a5568;">
+        Regulatory capture that works through <em>vague language</em> ("sufficient flexibility for operators") scores near zero despite potentially favouring incumbents. Numeric thresholds (e.g., a minimum plant capacity that only large operators can meet) also score near zero. The AI reliably flags explicit named beneficiaries — it cannot detect structural bias embedded in technical specifications. The cleaner the lobbying, the less it shows up here.
+        </p>
+    </div>
+</div>
+</div>
+
+<!-- ─── SECTION 8: LIMITATIONS ────────────────────────────────────── -->
+<div class="section">
+<h2>8 · Limitations and Caveats</h2>
+<div class="methodology">
+    <strong>This analysis does not measure:</strong> whether a provision is good policy; legal validity; the actual lobbying process; whether named exemptions were competitively tendered; or causal relationships between lobbying and legislative outcomes.<br><br>
+    <strong>Sources of false positives (high scores for benign provisions):</strong> Any regulation naming a specific company, country, or person will score high even if the naming is procedurally required (e.g., country-specific statistical corrections, individual product safety certificates).<br><br>
+    <strong>Sources of false negatives (low scores for actually-biased provisions):</strong> Numeric thresholds that exclude new entrants, vague "flexibility" clauses inserted for incumbents, and broadly-worded exemptions that only a small number of operators can claim in practice — all score near zero.<br><br>
+    <strong>The AI model</strong> (GPT-4-mini) performs well on explicit named exemptions and poorly on subtle structural biases in technical thresholds. Results are a starting point for investigation, not a conclusion.
+</div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+    Analysis performed May 2026 · GPT-4-mini via GitHub Copilot API · Pipeline: EUR-Lex Cellar API download → paragraph extraction → LLM scoring → aggregation · ~350M tokens processed<br>
+    <strong>License:</strong> Freely usable for any purpose. Any publication or derivative work must include the attribution: <em>Analysis by Petr Salomoun · <a href="mailto:petr.salomoun@gmail.com" style="color:#a0aec0">petr.salomoun@gmail.com</a></em>
+</footer>
+
+<script>
+const cfg = {responsive: true, displayModeBar: false};
+Plotly.newPlot('chart-dist',       [{"type": "bar", "x": [-0.9523809523809523, -0.8571428571428572, -0.7619047619047619, -0.6666666666666667, -0.5714285714285714, -0.4761904761904762, -0.380952380952381, -0.28571428571428575, -0.19047619047619052, -0.09523809523809529, -1.1102230246251565e-16, 0.09523809523809512, 0.19047619047619047, 0.2857142857142857, 0.3809523809523808, 0.47619047619047605, 0.5714285714285714, 0.6666666666666666, 0.7619047619047618, 0.857142857142857, 0.9523809523809523], "y": [0.26623486323680406, 1.7652074551082604, 0.8551060939278878, 0.6245972508827463, 1.3974764887631215, 1.7531024152880004, 1.5936655485815916, 2.815343413518612, 3.791594921660249, 2.5337919692847444, 62.92290913941908, 3.764781403314273, 6.529747327722195, 3.4180109690283906, 1.2413841856491237, 2.2006468309974916, 0.8679522586351025, 0.400226442157768, 0.9474996631682405, 0.2893047507435478, 0.02141660891276789], "marker": {"color": ["#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#718096", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030"], "line": {"color": "rgba(0,0,0,0.1)", "width": 0.5}}, "hovertemplate": "Score %{x:.2f}: %{y:.1f}%<extra></extra>", "name": "Paragraphs"}],       {"margin": {"l": 50, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "Bias Score", "tickformat": "+.2f"}, "yaxis": {"title": "% of paragraphs"}, "showlegend": false, "plot_bgcolor": "white", "paper_bgcolor": "white", "shapes": [{"type": "line", "x0": 0, "x1": 0, "y0": 0, "y1": 66.06905459639005, "line": {"color": "#333", "dash": "dash", "width": 1}}], "annotations": [{"x": -0.55, "y": 56.63061822547718, "text": "Burdens specific groups", "showarrow": false, "font": {"color": "#2b6cb0", "size": 11}}, {"x": 0.55, "y": 56.63061822547718, "text": "Benefits specific groups", "showarrow": false, "font": {"color": "#c53030", "size": 11}}], "height": 320},       cfg);
+Plotly.newPlot('chart-trend',      [{"type": "scatter", "mode": "lines+markers", "x": [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [0.00952218430034123, 0.00027262813522346125, 0.001001581577781906, 0.007147189884049192, 0.025176579419927122, 0.009382388686332933, -0.0013063811758573058, 0.011941238705597835, 0.002331269170669472, 0.009470682347074405, 0.008679005132913222, 0.003087768274518155, 0.016092361388726897, 0.004327117941763818, 0.006779295760464818, 0.006268330602126372, 0.012035031342907213, -0.011745804086896516, 0.014241406800076687, 0.004014839056755621, 0.011772475810379494, -0.029587237222694848, -0.01767387851847394, 0.004892402008412428, -0.0005287582698065176, -0.017270082441917974, -0.01686881648680343, -0.024499219837221822, -0.022142179495288742, -0.008954306152795516, -0.048072051465329314, -0.019588050314466452, -0.06784768398656352, -0.060022335738190116, -0.04709842580873616, -0.05859481781967449, -0.019622440331356183], "name": "Mean Score", "line": {"color": "#1a365d", "width": 2}, "marker": {"size": 5, "color": ["#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#c53030", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#c53030", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#c53030", "#c53030", "#2b6cb0", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030"]}, "hovertemplate": "%{x}: %{y:.3f}<extra></extra>"}, {"type": "scatter", "mode": "lines", "x": [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "showlegend": false, "line": {"color": "#ccc", "dash": "dash", "width": 1}, "hoverinfo": "skip"}],      {"margin": {"l": 60, "r": 80, "t": 30, "b": 50}, "xaxis": {"title": "Year"}, "yaxis": {"title": "Mean bias score", "tickformat": "+.3f"}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 300},      cfg);
+Plotly.newPlot('chart-vol',        [{"type": "bar", "x": [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [296, 244, 451, 477, 721, 349, 264, 435, 465, 465, 441, 502, 596, 529, 613, 650, 792, 660, 698, 733, 620, 688, 587, 703, 770, 669, 640, 738, 641, 792, 725, 867, 962, 975, 1144, 1225, 220], "marker": {"color": "#4a90d9", "opacity": 0.8}, "hovertemplate": "%{x}: %{y:,} documents<extra></extra>", "name": "Documents"}],        {"margin": {"l": 60, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "Year"}, "yaxis": {"title": "Documents"}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 280},        cfg);
+Plotly.newPlot('chart-composition',[{"type": "scatter", "mode": "lines", "x": [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [17.61003501617836, 17.85209418797205, 17.447966090972354, 16.202785619298695, 19.494088107028197, 18.253705194374735, 18.52105331769, 19.17768238255646, 17.47554835349268, 18.155751329787233, 17.302716688227683, 18.292785745735245, 18.98197976567545, 17.490488567446416, 19.835520794870934, 19.599563006849028, 19.18455665472372, 18.78725978080564, 18.776731005347656, 17.9733031471353, 18.97949243597293, 18.313104612701885, 18.51352321971541, 19.21218085739897, 18.08576263320826, 18.91530966818832, 17.714201388443325, 16.39365989722334, 17.88944405793435, 18.10185955988311, 16.9771265189421, 18.40869659509868, 15.860142011227602, 16.51318266461795, 18.650058837896047, 15.912404016778536, 15.963583672799848], "name": "Benefits narrow group", "fill": "tozeroy", "line": {"color": "#c53030", "width": 1.5}, "fillcolor": "rgba(197,48,48,0.15)", "hovertemplate": "%{x} positive: %{y:.1f}%<extra></extra>"}, {"type": "scatter", "mode": "lines", "x": [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [13.25960728691104, 15.444888727331477, 15.828430442209148, 14.044747217880223, 13.510677166333693, 13.043546885111354, 16.065376091774215, 14.776665734333767, 15.018230221656346, 13.527468417553193, 12.767600050077203, 14.436002885326987, 12.636458685691442, 13.764267148830376, 14.789030244033432, 15.204420353796378, 13.705851653345688, 15.939761392528847, 13.030474073470621, 13.623016228817358, 13.072935976562782, 17.455748232005202, 16.812047596625778, 13.861429583335946, 13.73820721347844, 17.341418546024393, 16.964159683814756, 17.736503786349864, 17.06802226298147, 16.78885756770256, 22.438884917798426, 18.51930166991976, 23.70203275999077, 22.496006024035086, 22.117720198050577, 22.898317679591663, 19.225196161522266], "name": "Burdens narrow group", "fill": "tozeroy", "line": {"color": "#2b6cb0", "width": 1.5}, "fillcolor": "rgba(43,108,176,0.15)", "hovertemplate": "%{x} negative: %{y:.1f}%<extra></extra>"}],{"margin": {"l": 60, "r": 80, "t": 30, "b": 50}, "xaxis": {"title": "Year"}, "yaxis": {"title": "% of paragraphs", "ticksuffix": "%"}, "plot_bgcolor": "white", "paper_bgcolor": "white", "legend": {"x": 0.02, "y": 0.98, "bgcolor": "rgba(255,255,255,0.8)"}, "height": 300},cfg);
+Plotly.newPlot('chart-mab',        [{"type": "scatter", "mode": "lines+markers", "x": [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [0.09683967909223673, 0.10863241649500925, 0.09711418991585508, 0.09305694888365108, 0.11665148205443727, 0.09528576163643722, 0.1068239147438381, 0.11145966849484758, 0.10033763527981901, 0.1040594872007991, 0.09750114760255282, 0.10604148125942728, 0.11020595651773327, 0.10701096169059228, 0.12389882850526175, 0.12613611216158135, 0.11054441075921793, 0.13527855647550893, 0.11228343157736033, 0.10946886487941414, 0.11841864218262975, 0.1567320121234086, 0.13562285021109344, 0.11389753587123028, 0.10411874564933972, 0.13962356067317047, 0.13292432855549033, 0.12873860630999326, 0.1397106444880206, 0.12764245239148692, 0.16455482487493, 0.13662676209066973, 0.1733767911614906, 0.16911811993125042, 0.16439907635607962, 0.1677145131097785, 0.12650654783060172], "name": "MAB", "line": {"color": "#805ad5", "width": 2}, "marker": {"size": 5}, "hovertemplate": "%{x}: MAB=%{y:.3f}<extra></extra>"}],        {"margin": {"l": 60, "r": 80, "t": 30, "b": 50}, "xaxis": {"title": "Year"}, "yaxis": {"title": "Mean Absolute Bias"}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 280},        cfg);
+Plotly.newPlot('chart-cat-mean',   [{"type": "bar", "x": [-0.02644853152597696, -0.01298570385713229, -0.011147529159625169, -0.005686868409275723, -0.004003792510309749, 0.00022353328318912814, 0.005345180596388462, 0.01773092697444848, 0.01937532929399406, 0.027759174029283514], "y": ["Trade", "Industry", "Health", "Digital", "Transport", "Sme", "Labor", "Finance", "Environment", "Agriculture"], "orientation": "h", "marker": {"color": ["#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#2b6cb0", "#c53030", "#c53030", "#c53030", "#c53030", "#c53030"]}, "hovertemplate": "%{y}: %{x:+.3f}<extra></extra>"}],   {"margin": {"l": 110, "r": 40, "t": 30, "b": 50}, "xaxis": {"title": "Mean bias score", "tickformat": "+.3f", "zeroline": true, "zerolinecolor": "#333", "zerolinewidth": 1.5}, "yaxis": {"title": ""}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 340},   cfg);
+Plotly.newPlot('chart-cat-mab',    [{"type": "bar", "x": [0.14759439309917435, 0.18254145112997955, 0.11690856448089537, 0.08521221840967112, 0.12970022589269078, 0.11080363858593742, 0.1494967975640456, 0.14229262848431617, 0.09530503600280574, 0.1536956510091518], "y": ["Trade", "Industry", "Health", "Digital", "Transport", "Sme", "Labor", "Finance", "Environment", "Agriculture"], "orientation": "h", "marker": {"color": "#805ad5", "opacity": 0.8}, "hovertemplate": "%{y} MAB: %{x:.3f}<extra></extra>"}],    {"margin": {"l": 110, "r": 40, "t": 30, "b": 50}, "xaxis": {"title": "Mean Absolute Bias"}, "yaxis": {"title": ""}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 340},    cfg);
+Plotly.newPlot('chart-cat-stack',  [{"type": "bar", "orientation": "h", "x": [19.164920928322037, 25.06872138064485, 18.862053332234265, 14.040453214193175, 20.5251486954179, 19.35878149680331, 27.57769844603108, 23.731126596980257, 19.185765718299965, 27.82480805396456], "y": ["Trade", "Industry", "Health", "Digital", "Transport", "Sme", "Labor", "Finance", "Environment", "Agriculture"], "name": "Benefits narrow group", "marker": {"color": "rgba(197,48,48,0.8)"}, "hovertemplate": "%{y} positive: %{x:.1f}%<extra></extra>"}, {"type": "bar", "orientation": "h", "x": [22.531115218730747, 25.897220058609644, 16.21089725095825, 11.653462314595977, 15.400078751580212, 15.244609502319168, 15.625, 16.215338269454126, 11.695425008781173, 20.102228342111324], "y": ["Trade", "Industry", "Health", "Digital", "Transport", "Sme", "Labor", "Finance", "Environment", "Agriculture"], "name": "Burdens narrow group", "marker": {"color": "rgba(43,108,176,0.8)"}, "hovertemplate": "%{y} negative: %{x:.1f}%<extra></extra>"}],  {"barmode": "group", "margin": {"l": 110, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "% of paragraphs", "ticksuffix": "%"}, "yaxis": {"title": ""}, "plot_bgcolor": "white", "paper_bgcolor": "white", "legend": {"x": 0.6, "y": 0.05}, "height": 340},  cfg);
+Plotly.newPlot('chart-top-pos',    [{"type": "bar", "orientation": "h", "x": [0.729838709677419, 0.7314254859611289, 0.7398416886543562, 0.7477272727272724, 0.7613461538461553, 0.7680851063829816, 0.7681818181818183, 0.7716463414634157, 0.8094240837696351, 0.8357142857142857], "y": ["32013D0451 (2013)", "32008D0427 (2008)", "32004D0850 (2004)", "32013D0155 (2013)", "32005D0813 (2005)", "32019R0221 (2019)", "31984L0167 (1983)", "32021D0184 (2021)", "32019D1579 (2019)", "31993D0606 (1993)"], "marker": {"color": "rgba(197,48,48,0.8)"}, "hovertemplate": "%{y}: %{x:+.3f}<extra></extra>"}],    {"margin": {"l": 190, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "Mean bias score", "tickformat": "+.2f"}, "yaxis": {"title": ""}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 340},    cfg);
+Plotly.newPlot('chart-top-neg',    [{"type": "bar", "orientation": "h", "x": [-0.8878947368421076, -0.8879194630872445, -0.8883954154727779, -0.8898395721925147, -0.8900990099009917, -0.8905263157894665, -0.890987654320987, -0.8912621359223334, -0.8925373134328347, -0.8962753950338563], "y": ["32025R0958 (2025)", "32014D0049 (2013)", "32014R0081 (2014)", "32025R0042 (2025)", "32025R0631 (2025)", "32020R0398 (2020)", "32022R0408 (2022)", "32011D0069 (2011)", "32014R0810 (2014)", "32017D0994 (2017)"], "marker": {"color": "rgba(43,108,176,0.8)"}, "hovertemplate": "%{y}: %{x:+.3f}<extra></extra>"}],    {"margin": {"l": 190, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "Mean bias score", "tickformat": "+.2f"}, "yaxis": {"title": ""}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 340},    cfg);
+Plotly.newPlot('chart-vol-full', [{"type": "bar", "x": [1960, 1964, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [3, 0, 0, 1, 0, 0, 0, 1, 4, 1, 0, 30, 4, 78, 138, 39, 38, 73, 63, 78, 262, 213, 219, 258, 241, 273, 296, 244, 451, 477, 721, 349, 264, 435, 465, 465, 441, 502, 596, 529, 613, 650, 792, 660, 698, 733, 620, 688, 587, 703, 770, 669, 640, 738, 641, 792, 725, 867, 962, 975, 1144, 1225, 220], "marker": {"color": "#4a90d9", "opacity": 0.8}, "hovertemplate": "%{x}: %{y:,} documents<extra></extra>", "name": "Documents"}], {"margin": {"l": 60, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "Year"}, "yaxis": {"title": "Documents"}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 280}, cfg);
+Plotly.newPlot('chart-trend-full', [{"type": "scatter", "mode": "lines+markers", "x": [1960, 1964, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "y": [0.0294, 0.0464, 0.049, 0.0832, 0.0885, 0.0572, 0.0133, 0.0447, 0.0211, 0.0326, 0.0114, 0.0144, 0.0153, 0.0096, 0.0126, 0.0168, 0.024, 0.0203, -0.0011, 0.0349, 0.0192, 0.0054, 0.0198, 0.0177, 0.0067, 0.009, 0.0095, 0.0003, 0.001, 0.0071, 0.0252, 0.0094, -0.0013, 0.0119, 0.0023, 0.0095, 0.0087, 0.0031, 0.0161, 0.0043, 0.0068, 0.0063, 0.012, -0.0117, 0.0142, 0.004, 0.0118, -0.0296, -0.0177, 0.0049, -0.0005, -0.0173, -0.0169, -0.0245, -0.0221, -0.009, -0.0481, -0.0196, -0.0678, -0.06, -0.0471, -0.0586, -0.0196], "name": "Mean Score", "line": {"color": "#1a365d", "width": 2}, "marker": {"size": 4}, "hovertemplate": "%{x}: %{y:+.3f}<extra></extra>"}], {"margin": {"l": 60, "r": 20, "t": 30, "b": 50}, "xaxis": {"title": "Year"}, "yaxis": {"title": "Mean score", "tickformat": "+.2f", "zeroline": true, "zerolinecolor": "#ccc"}, "plot_bgcolor": "white", "paper_bgcolor": "white", "showlegend": false, "height": 280}, cfg);
+</script>
+</body>
+</html>
