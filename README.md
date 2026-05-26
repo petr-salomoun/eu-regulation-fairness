@@ -1,6 +1,8 @@
 # EU Regulation Fairness
 ## An AI Analysis of 65 Years of European Legislation
 
+> **Read the full illustrated analysis:** [petr-salomoun.github.io/posts/2026/05/26/eu-regulation-fairness/](https://petr-salomoun.github.io/posts/2026/05/26/eu-regulation-fairness/)
+
 > **How it works:** Every paragraph of EU legislation was scored by GPT-5-mini on a **−1 to +1** scale — **+1** means it disproportionately benefits a narrow group, **−1** means it burdens one, **0** means it applies broadly and equally. This is a pattern-detection tool, not a legal verdict.
 
 ---
