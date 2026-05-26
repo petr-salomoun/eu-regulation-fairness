@@ -4,6 +4,37 @@ How to reproduce this analysis from scratch, or run it on new data.
 
 ---
 
+## Repository Contents
+
+| File / Directory | Description |
+|-----------------|-------------|
+| `README.md` | Full analysis report |
+| `REPORT.md` | Same report (kept for reference) |
+| `PIPELINE.md` | This file |
+| `generate_report_md.py` | Regenerates README.md + PNG charts from data files |
+| `generate_report.py` | Generates an interactive HTML version |
+| `download_eurlex.py` | Stage 1: fetch legislation from EUR-Lex CELLAR API |
+| `parse_law.py` | Stage 2: extract paragraphs |
+| `analyze_fairness.py` | Stage 3: score paragraphs with GPT-5-mini |
+| `aggregate_scores.py` | Stage 4: build report data files |
+| `run_pipeline.py` | Orchestrates all stages end-to-end |
+| `import_multieurlex.py` | Alternative Stage 1: import from MultiEURLEX dataset |
+| `live_stats.py` | Watch scoring progress in real time |
+| `visualize.py` | Generate charts independently |
+| `docs/charts/` | PNG charts embedded in the report |
+| `data/biased_documents.csv.gz` | Per-document statistics for 1,043 docs with \|mean_score\| > 0.4 |
+| `data/biased_scores.csv.gz` | Paragraph-level scores for those documents (214,683 rows) |
+| `data/by_year.json.gz` | Year-by-year aggregate stats (1960–2026) |
+| `data/by_category.json.gz` | Stats by sector |
+| `data/summary.json.gz` | Overall summary statistics |
+| `data/distribution.json.gz` | Score distribution histogram data |
+| `data/top_positive.json.gz` | Example paragraphs with high positive scores |
+| `data/top_negative.json.gz` | Example paragraphs with high negative scores |
+
+For the full paragraph-level dataset (5.3M rows, ~4.5 GB uncompressed), contact [petr.salomoun@gmail.com](mailto:petr.salomoun@gmail.com).
+
+---
+
 ## Overview
 
 The pipeline has five sequential stages:

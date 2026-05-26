@@ -194,23 +194,4 @@ Bias embedded in vague language ("sufficient flexibility for operators") scores 
 
 ---
 
-## Repository Contents
-
-| File / Directory | Description |
-|-----------------|-------------|
-| `README.md` | This report |
-| `REPORT.md` | Same report (kept for reference) |
-| `generate_report_md.py` | Regenerates this report + PNG charts from data files |
-| `generate_report.py` | Generates an interactive HTML version |
-| `docs/charts/` | PNG charts embedded above |
-| `data/biased_documents.csv.gz` | Per-document statistics for 1,043 docs with \|mean_score\| > 0.4 |
-| `data/biased_scores.csv.gz` | Paragraph-level scores for those documents (214,683 rows) |
-| `data/by_year.json.gz` | Year-by-year aggregate stats (1960–2026) |
-| `data/by_category.json.gz` | Stats by sector |
-| `data/summary.json.gz` | Overall summary statistics |
-| `data/distribution.json.gz` | Score distribution histogram data |
-| `data/top_positive.json.gz` | Example paragraphs with high positive scores |
-| `data/top_negative.json.gz` | Example paragraphs with high negative scores |
-
-For the full paragraph-level dataset (5.3M rows, ~4.5 GB uncompressed), contact the author.  
-For pipeline usage and reproduction instructions, see [PIPELINE.md](PIPELINE.md).
+For data files, pipeline scripts, and reproduction instructions, see [PIPELINE.md](PIPELINE.md).
